@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz El Chavo del 8</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@400;600;700;800&display=swap');
+
+  :root {
+    --amarillo: #FFD600;
+    --rojo: #E63329;
+    --verde: #2E7D32;
+    --azul: #1565C0;
+    --bg: #FFF8E1;
+    --texto: #1a1a1a;
+    --gris: #757575;
+    --borde: #e0e0e0;
+    --correcto: #C8E6C9;
+    --incorrecto: #FFCDD2;
+    --borde-correcto: #388E3C;
+    --borde-incorrecto: #D32F2F;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    min-height: 100vh;
+    color: var(--texto);
+  }
+
+  /* ── PANTALLA PORTADA ── */
+  #pantalla-portada {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(160deg, #FFD600 0%, #FF6F00 100%);
+    padding: 20px;
+    text-align: center;
+  }
+
+  .portada-img {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 6px solid white;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+    margin-bottom: 18px;
+    background: #ccc url('Foto.jpg') center/cover;
+  }
+
+  .portada-titulo {
+    font-family: 'Bangers', cursive;
+    font-size: clamp(2.2rem, 6vw, 3.8rem);
+    color: #fff;
+    letter-spacing: 2px;
+    text-shadow: 3px 3px 0 rgba(0,0,0,0.25);
+    line-height: 1.1;
+    margin-bottom: 6px;
+  }
+
+  .portada-subtitulo {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.92);
+    margin-bottom: 28px;
+    font-weight: 700;
+  }
+
+  .portada-info {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .badge {
+    background: rgba(255,255,255,0.25);
+    border: 2px solid rgba(255,255,255,0.5);
+    color: white;
+    border-radius: 999px;
+    padding: 6px 18px;
+    font-weight: 800;
+    font-size: 0.95rem;
+  }
+
+  .form-ingreso {
+    background: white;
+    border-radius: 20px;
+    padding: 28px 32px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+    width: 100%;
+    max-width: 400px;
+    text-align: left;
+  }
+
+  .form-ingreso h3 {
+    font-size: 1.15rem;
+    margin-bottom: 16px;
+    color: var(--texto);
+    text-align: center;
+  }
+
+  .form-ingreso label {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: #555;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .form-ingreso input {
+    width: 100%;
+    border: 2px solid var(--borde);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1rem;
+    margin-bottom: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .form-ingreso input:focus { border-color: var(--amarillo); }
+
+  .pin-box {
+    background: #FFF3E0;
+    border: 2px solid #FFB300;
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 14px;
+    text-align: center;
+  }
+
+  .pin-box .pin-label {
+    font-size: 0.8rem;
+    color: #E65100;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .pin-box .pin-num {
+    font-family: 'Bangers', cursive;
+    font-size: 2.2rem;
+    color: var(--rojo);
+    letter-spacing: 8px;
+  }
+
+  .pin-input-wrap {
+    display: flex;
+    gap: 8px;
+  }
+
+  .pin-input-wrap input {
+    flex: 1;
+    text-align: center;
+    font-size: 1.3rem;
+    letter-spacing: 4px;
+    font-weight: 800;
+  }
+
+  #error-pin {
+    color: var(--rojo);
+    font-size: 0.85rem;
+    font-weight: 700;
+    min-height: 18px;
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  .btn-primario {
+    width: 100%;
+    background: var(--rojo);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 13px;
+    font-family: 'Bangers', cursive;
+    font-size: 1.4rem;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.1s;
+    box-shadow: 0 4px 12px rgba(230,51,41,0.3);
+  }
+
+  .btn-primario:hover { background: #c0392b; transform: translateY(-1px); }
+  .btn-primario:active { transform: translateY(1px); }
+  .btn-primario:disabled { background: #ccc; cursor: not-allowed; transform: none; }
+
+  /* ── PANTALLA QUIZ ── */
+  #pantalla-quiz { display: none; min-height: 100vh; }
+
+  .quiz-header {
+    background: linear-gradient(90deg, var(--rojo), #FF6F00);
+    color: white;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.18);
+  }
+
+  .quiz-header .alumno-nombre {
+    font-weight: 800;
+    font-size: 1rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 200px;
+  }
+
+  .reloj {
+    font-family: 'Bangers', cursive;
+    font-size: 1.8rem;
+    letter-spacing: 2px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 10px;
+    padding: 2px 14px;
+    min-width: 90px;
+    text-align: center;
+  }
+
+  .reloj.urgente { background: rgba(255,255,255,0.9); color: var(--rojo); animation: parpadeo 0.7s infinite; }
+
+  @keyframes parpadeo { 0%,100%{opacity:1} 50%{opacity:0.5} }
+
+  .progreso-barra-wrap { height: 6px; background: rgba(255,255,255,0.3); }
+  .progreso-barra { height: 100%; background: var(--amarillo); transition: width 0.4s; }
+
+  .quiz-body {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 28px 16px 60px;
+  }
+
+  .pregunta-num {
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: var(--gris);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+
+  .pregunta-texto {
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.5;
+    margin-bottom: 20px;
+    color: var(--texto);
+  }
+
+  .opciones { display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
+
+  .opcion {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    border: 2px solid var(--borde);
+    border-radius: 12px;
+    padding: 13px 16px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+    background: white;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--texto);
+    text-align: left;
+    width: 100%;
+  }
+
+  .opcion:hover:not(:disabled):not(.sel) { border-color: var(--amarillo); background: #FFFDE7; }
+
+  .opcion.sel { border-color: var(--azul); background: #E3F2FD; }
+  .opcion.correcto-final { border-color: var(--borde-correcto) !important; background: var(--correcto) !important; }
+  .opcion.incorrecto-final { border-color: var(--borde-incorrecto) !important; background: var(--incorrecto) !important; }
+  .opcion.correcto-mostrar { border-color: var(--borde-correcto) !important; background: var(--correcto) !important; }
+
+  .opcion:disabled { cursor: default; }
+
+  .letra-opcion {
+    background: #eee;
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.85rem;
+    color: #555;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .opcion.sel .letra-opcion { background: var(--azul); color: white; }
+  .opcion.correcto-final .letra-opcion,
+  .opcion.correcto-mostrar .letra-opcion { background: var(--borde-correcto); color: white; }
+  .opcion.incorrecto-final .letra-opcion { background: var(--borde-incorrecto); color: white; }
+
+  .navs {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .btn-nav {
+    flex: 1;
+    min-width: 120px;
+    border: 2px solid var(--borde);
+    background: white;
+    border-radius: 10px;
+    padding: 10px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.15s;
+    color: var(--texto);
+  }
+
+  .btn-nav:hover { border-color: #aaa; background: #f5f5f5; }
+
+  .btn-nav.btn-entregar {
+    background: var(--verde);
+    color: white;
+    border-color: var(--verde);
+  }
+
+  .btn-nav.btn-entregar:hover { background: #1b5e20; }
+  .btn-nav.btn-entregar:disabled { background: #ccc; border-color: #ccc; cursor: not-allowed; }
+
+  .indicadores {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 20px;
+  }
+
+  .ind {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: 2px solid var(--borde);
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.15s;
+    color: var(--gris);
+  }
+
+  .ind.respondida { background: var(--amarillo); border-color: #F9A825; color: #333; }
+  .ind.activa { border-color: var(--azul); background: var(--azul); color: white; }
+
+  .seccion-label {
+    font-size: 0.8rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--gris);
+    margin-bottom: 8px;
+  }
+
+  /* ── MODAL CONFIRMACIÓN ── */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .modal-overlay.visible { display: flex; }
+
+  .modal {
+    background: white;
+    border-radius: 20px;
+    padding: 32px 28px;
+    max-width: 420px;
+    width: 100%;
+    box-shadow: 0 16px 48px rgba(0,0,0,0.25);
+    text-align: center;
+  }
+
+  .modal h3 { font-size: 1.4rem; margin-bottom: 10px; }
+  .modal p { color: var(--gris); margin-bottom: 22px; line-height: 1.5; }
+
+  .modal-btns { display: flex; gap: 10px; }
+  .modal-btns button { flex: 1; }
+  .btn-cancelar {
+    border: 2px solid var(--borde);
+    background: white;
+    border-radius: 10px;
+    padding: 11px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 1rem;
+  }
+  .btn-cancelar:hover { background: #f5f5f5; }
+
+  /* ── PANTALLA RESULTADOS ── */
+  #pantalla-resultado {
+    display: none;
+    min-height: 100vh;
+    background: linear-gradient(160deg, #1a237e 0%, #283593 60%, #1565C0 100%);
+    padding: 20px;
+  }
+
+  .resultado-card {
+    max-width: 600px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 16px 48px rgba(0,0,0,0.3);
+  }
+
+  .resultado-header {
+    padding: 32px 28px 24px;
+    text-align: center;
+    background: linear-gradient(135deg, var(--amarillo), #FF6F00);
+  }
+
+  .resultado-emoji { font-size: 4rem; margin-bottom: 8px; }
+  .resultado-nombre { font-size: 1.1rem; font-weight: 800; color: rgba(0,0,0,0.7); margin-bottom: 4px; }
+
+  .resultado-nota {
+    font-family: 'Bangers', cursive;
+    font-size: 4.5rem;
+    color: #1a237e;
+    line-height: 1;
+    text-shadow: 2px 2px 0 rgba(255,255,255,0.4);
+  }
+
+  .resultado-max { font-size: 1.5rem; font-weight: 700; color: rgba(0,0,0,0.5); }
+  .resultado-estado {
+    display: inline-block;
+    margin-top: 10px;
+    border-radius: 999px;
+    padding: 5px 22px;
+    font-weight: 800;
+    font-size: 1rem;
+    letter-spacing: 1px;
+  }
+
+  .estado-aprobado { background: var(--verde); color: white; }
+  .estado-reprobado { background: var(--rojo); color: white; }
+
+  .resultado-detalle {
+    padding: 24px 28px;
+  }
+
+  .resultado-detalle h4 {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--gris);
+    margin-bottom: 14px;
+    font-weight: 800;
+  }
+
+  .item-revision {
+    border: 2px solid var(--borde);
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+  }
+
+  .item-revision.ok { border-color: var(--borde-correcto); background: #F1F8E9; }
+  .item-revision.mal { border-color: var(--borde-incorrecto); background: #FFF3F3; }
+
+  .item-revision .preg-num { font-weight: 800; margin-bottom: 4px; }
+  .item-revision .resp-correcta { color: var(--verde); font-weight: 700; font-size: 0.85rem; margin-top: 4px; }
+  .item-revision .resp-dada { color: var(--rojo); font-weight: 700; font-size: 0.85rem; margin-top: 2px; }
+
+  .icono-check { color: var(--verde); margin-right: 4px; }
+  .icono-x { color: var(--rojo); margin-right: 4px; }
+
+  /* ── PANEL PROFESOR ── */
+  #pantalla-profesor {
+    display: none;
+    min-height: 100vh;
+    background: #F5F5F5;
+    padding: 20px;
+  }
+
+  .profesor-card {
+    max-width: 800px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  }
+
+  .profesor-card h2 {
+    font-family: 'Bangers', cursive;
+    font-size: 2rem;
+    color: var(--azul);
+    margin-bottom: 6px;
+    letter-spacing: 1px;
+  }
+
+  .profesor-card p { color: var(--gris); margin-bottom: 20px; }
+
+  .tabla-alumnos {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+  }
+
+  .tabla-alumnos th {
+    background: var(--azul);
+    color: white;
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 700;
+  }
+
+  .tabla-alumnos th:first-child { border-radius: 10px 0 0 0; }
+  .tabla-alumnos th:last-child { border-radius: 0 10px 0 0; }
+
+  .tabla-alumnos td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--borde);
+  }
+
+  .tabla-alumnos tr:last-child td { border-bottom: none; }
+  .tabla-alumnos tr:nth-child(even) td { background: #F9F9F9; }
+
+  .chip-aprobado { background: #C8E6C9; color: #1B5E20; border-radius: 999px; padding: 2px 12px; font-weight: 800; font-size: 0.85rem; }
+  .chip-reprobado { background: #FFCDD2; color: #B71C1C; border-radius: 999px; padding: 2px 12px; font-weight: 800; font-size: 0.85rem; }
+
+  .btn-limpiar {
+    margin-top: 20px;
+    background: var(--rojo);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 22px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 0.95rem;
+  }
+
+  .btn-limpiar:hover { background: #c0392b; }
+
+  .enlace-profesor {
+    display: inline-block;
+    margin-top: 10px;
+    color: var(--azul);
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: underline;
+  }
+
+  @media (max-width: 500px) {
+    .form-ingreso { padding: 20px 16px; }
+    .quiz-body { padding: 18px 12px 40px; }
+    .resultado-card { border-radius: 16px; }
+    .resultado-nota { font-size: 3.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════ PANTALLA PORTADA ═══════════════════════════════ -->
+<div id="pantalla-portada">
+  <div class="portada-img" id="portada-img-el" role="img" aria-label="Portada El Chavo del 8"></div>
+  <div class="portada-titulo">Quiz El Chavo del 8</div>
+  <div class="portada-subtitulo">Conocés la vecindad y sus aventuras?</div>
+
+  <div class="portada-info">
+    <span class="badge">⏱ 15 minutos</span>
+    <span class="badge">10 preguntas</span>
+    <span class="badge">Aprobado &gt; 6 pts</span>
+  </div>
+
+  <div class="form-ingreso">
+    <h3>Ingresá tus datos</h3>
+
+    <label for="input-nombre">Nombre</label>
+    <input type="text" id="input-nombre" placeholder="Tu nombre" maxlength="50" autocomplete="given-name">
+
+    <label for="input-apellido">Apellido</label>
+    <input type="text" id="input-apellido" placeholder="Tu apellido" maxlength="50" autocomplete="family-name">
+
+    <div class="pin-box">
+      <div class="pin-label">PIN del profesor</div>
+      <div class="pin-num" id="pin-visible">—</div>
+    </div>
+
+    <label for="input-pin">Ingresá el PIN para comenzar</label>
+    <div class="pin-input-wrap">
+      <input type="text" id="input-pin" placeholder="####" maxlength="4" inputmode="numeric" pattern="[0-9]*" autocomplete="off">
+    </div>
+    <span id="error-pin"></span>
+
+    <button class="btn-primario" id="btn-comenzar">COMENZAR EVALUACIÓN</button>
+    <div class="enlace-profesor" onclick="verPanelProfesor()">👨‍🏫 Panel del profesor</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ PANTALLA QUIZ ═══════════════════════════════ -->
+<div id="pantalla-quiz">
+  <div class="quiz-header">
+    <div class="alumno-nombre" id="header-nombre">—</div>
+    <div class="reloj" id="reloj">15:00</div>
+  </div>
+  <div class="progreso-barra-wrap"><div class="progreso-barra" id="progreso-barra"></div></div>
+
+  <div class="quiz-body">
+    <div class="seccion-label">Preguntas</div>
+    <div class="indicadores" id="indicadores"></div>
+
+    <div class="pregunta-num" id="preg-num"></div>
+    <div class="pregunta-texto" id="preg-texto"></div>
+    <div class="opciones" id="opciones-contenedor"></div>
+
+    <div class="navs">
+      <button class="btn-nav" id="btn-anterior">← Anterior</button>
+      <button class="btn-nav" id="btn-siguiente">Siguiente →</button>
+      <button class="btn-nav btn-entregar" id="btn-entregar">✅ Revisar y entregar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ MODAL CONFIRMACIÓN ═══════════════════════════════ -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal">
+    <h3>📋 Revisar antes de entregar</h3>
+    <p id="modal-resumen"></p>
+    <div class="modal-btns">
+      <button class="btn-cancelar" onclick="cerrarModal()">Seguir revisando</button>
+      <button class="btn-primario" onclick="confirmarEntrega()" id="btn-confirmar-entrega">Entregar ahora</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ PANTALLA RESULTADO ═══════════════════════════════ -->
+<div id="pantalla-resultado">
+  <div class="resultado-card">
+    <div class="resultado-header">
+      <div class="resultado-emoji" id="res-emoji"></div>
+      <div class="resultado-nombre" id="res-nombre"></div>
+      <div><span class="resultado-nota" id="res-nota"></span><span class="resultado-max">/10</span></div>
+      <div><span class="resultado-estado" id="res-estado"></span></div>
+    </div>
+    <div class="resultado-detalle">
+      <h4>Revisión pregunta por pregunta</h4>
+      <div id="lista-revision"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ PANEL PROFESOR ═══════════════════════════════ -->
+<div id="pantalla-profesor">
+  <div class="profesor-card">
+    <h2>👨‍🏫 Panel del Profesor</h2>
+    <p>Resultados de los alumnos que completaron la evaluación en este dispositivo.</p>
+    <div id="tabla-wrap"></div>
+    <button class="btn-limpiar" onclick="limpiarResultados()">🗑 Limpiar lista</button>
+    <br>
+    <span class="enlace-profesor" onclick="volverPortada()">← Volver al inicio</span>
+  </div>
+</div>
+
+<script>
+// ──────────────────────────────────────────────
+// DATOS
+// ──────────────────────────────────────────────
+const PIN_CORRECTO = "4782";
+
+const PREGUNTAS = [
+  {
+    texto: "En el primer capítulo de la serie, ¿qué hace Don Ramón para intentar que la Chilindrina se tome su medicina?",
+    opciones: ["Le promete comprarle un juguete", "La amenaza con regalársela al ropavejero", "Le da un pellizco en el brazo"],
+    correcta: 1
+  },
+  {
+    texto: "En el episodio de \"Las clases de boxeo\", Don Ramón descubre que el Chavo tiene potencial para ser boxeador. ¿Qué hace Don Ramón con el Chavo?",
+    opciones: ["Lo inscribe en un torneo infantil donde dan dinero de premio", "Decide ser su manager para ganar dinero", "Le compra guantes nuevos y lo reta a pelear"],
+    correcta: 1
+  },
+  {
+    texto: "En el episodio \"Don Ramón se va de la vecindad\" (1974), ¿cuál es la razón principal por la que el Señor Barriga decide echarlo de la vecindad?",
+    opciones: ["Porque Don Ramón le rompió una maceta con flores", "Porque Don Ramón le faltó al respeto y le dijo piñata de festival", "Porque Don Ramón debe 15 meses de renta atrasada"],
+    correcta: 2
+  },
+  {
+    texto: "¿Qué ocurre en el episodio \"Los espíritus chocarreros\" cuando Don Ramón está sonámbulo?",
+    opciones: ["Intenta resolver la pobre situación en que vive el Chavo", "Hace equilibrio en el borde de la escalera y se sube al techo de la vecindad", "Le golpea la puerta a Doña Clotilde y le regala su reloj"],
+    correcta: 0
+  },
+  {
+    texto: "En el episodio \"El traje del tío Jacinto\" (1976), ¿qué recibe Don Ramón?",
+    opciones: ["Una herencia de un tío", "Un traje nuevo que le regala el Chavo", "Una carta de su esposa fallecida"],
+    correcta: 0
+  },
+  {
+    texto: "En el episodio del \"Puesto de churros\", ¿qué hace el Chavo que arruina el negocio de Don Ramón y Doña Florinda?",
+    opciones: ["Tira el puesto al suelo", "Se come todos los churros que estaban en venta", "Espanta a todos los clientes"],
+    correcta: 1
+  },
+  {
+    texto: "En el episodio de \"Vacaciones en Acapulco\", ¿qué hacen el Chavo y Quico en la playa?",
+    opciones: ["Construyen castillos de arena y terminan peleando", "Se pierden y tienen que ser buscados", "Aprenden a surfear con el Señor Barriga"],
+    correcta: 0
+  },
+  {
+    texto: "En el episodio \"Un ratero en la vecindad\", ¿qué sucede con el Chavo?",
+    opciones: ["Es injustamente acusado de ser el ratero y decide irse de la vecindad", "Atrapa al verdadero ladrón y es felicitado", "Es golpeado por el ladrón y termina en el hospital"],
+    correcta: 0
+  },
+  {
+    texto: "En el capítulo donde Don Ramón y el Profesor Jirafales dan clases de guitarra a los niños, ¿qué terminan haciendo con las guitarras?",
+    opciones: ["Las cambian por comida", "Las usan como raquetas de ping pong", "Las rompen en una pelea"],
+    correcta: 1
+  },
+  {
+    texto: "En el episodio \"Jugando con las cosas de Don Ramón\" (1979), ¿qué hace la Chilindrina con las corbatas de su padre?",
+    opciones: ["Se las regala al Chavo", "Las presta para que el Chavo juegue a saltar la cuerda", "Las vende para comprar medicina"],
+    correcta: 1
+  }
+];
+
+const LETRAS = ["A", "B", "C", "D"];
+const TIEMPO_LIMITE = 15 * 60; // 15 min en segundos
+
+// ──────────────────────────────────────────────
+// ESTADO
+// ──────────────────────────────────────────────
+let alumnoNombre = "";
+let alumnoApellido = "";
+let respuestas = new Array(PREGUNTAS.length).fill(null);
+let preguntaActual = 0;
+let timerInterval = null;
+let segundosRestantes = TIEMPO_LIMITE;
+let quizTerminado = false;
+
+// ──────────────────────────────────────────────
+// MOSTRAR PIN
+// ──────────────────────────────────────────────
+document.getElementById("pin-visible").textContent = PIN_CORRECTO;
+
+// ──────────────────────────────────────────────
+// COMENZAR
+// ──────────────────────────────────────────────
+document.getElementById("btn-comenzar").addEventListener("click", comenzar);
+document.getElementById("input-pin").addEventListener("keydown", e => { if (e.key === "Enter") comenzar(); });
+
+function comenzar() {
+  const nombre = document.getElementById("input-nombre").value.trim();
+  const apellido = document.getElementById("input-apellido").value.trim();
+  const pin = document.getElementById("input-pin").value.trim();
+  const errorEl = document.getElementById("error-pin");
+
+  if (!nombre || !apellido) {
+    errorEl.textContent = "Ingresá nombre y apellido.";
+    return;
+  }
+
+  if (pin !== PIN_CORRECTO) {
+    errorEl.textContent = "PIN incorrecto. Pedíselo al profesor.";
+    document.getElementById("input-pin").value = "";
+    document.getElementById("input-pin").focus();
+    return;
+  }
+
+  errorEl.textContent = "";
+  alumnoNombre = nombre;
+  alumnoApellido = apellido;
+
+  document.getElementById("pantalla-portada").style.display = "none";
+  document.getElementById("pantalla-quiz").style.display = "block";
+  document.getElementById("header-nombre").textContent = `${nombre} ${apellido}`;
+
+  construirIndicadores();
+  mostrarPregunta(0);
+  iniciarReloj();
+}
+
+// ──────────────────────────────────────────────
+// RELOJ
+// ──────────────────────────────────────────────
+function iniciarReloj() {
+  segundosRestantes = TIEMPO_LIMITE;
+  actualizarReloj();
+  timerInterval = setInterval(() => {
+    segundosRestantes--;
+    actualizarReloj();
+    if (segundosRestantes <= 0) {
+      clearInterval(timerInterval);
+      terminarQuiz(true);
+    }
+  }, 1000);
+}
+
+function actualizarReloj() {
+  const m = Math.floor(segundosRestantes / 60).toString().padStart(2, "0");
+  const s = (segundosRestantes % 60).toString().padStart(2, "0");
+  const el = document.getElementById("reloj");
+  el.textContent = `${m}:${s}`;
+  el.classList.toggle("urgente", segundosRestantes <= 60);
+}
+
+// ──────────────────────────────────────────────
+// INDICADORES
+// ──────────────────────────────────────────────
+function construirIndicadores() {
+  const cont = document.getElementById("indicadores");
+  cont.innerHTML = "";
+  PREGUNTAS.forEach((_, i) => {
+    const btn = document.createElement("button");
+    btn.className = "ind";
+    btn.textContent = i + 1;
+    btn.onclick = () => mostrarPregunta(i);
+    btn.id = `ind-${i}`;
+    cont.appendChild(btn);
+  });
+}
+
+function actualizarIndicadores() {
+  PREGUNTAS.forEach((_, i) => {
+    const btn = document.getElementById(`ind-${i}`);
+    btn.className = "ind" + (respuestas[i] !== null ? " respondida" : "") + (i === preguntaActual ? " activa" : "");
+  });
+}
+
+// ──────────────────────────────────────────────
+// MOSTRAR PREGUNTA
+// ──────────────────────────────────────────────
+function mostrarPregunta(idx) {
+  preguntaActual = idx;
+  const p = PREGUNTAS[idx];
+
+  document.getElementById("preg-num").textContent = `Pregunta ${idx + 1} de ${PREGUNTAS.length}`;
+  document.getElementById("preg-texto").textContent = p.texto;
+
+  const cont = document.getElementById("opciones-contenedor");
+  cont.innerHTML = "";
+
+  p.opciones.forEach((op, i) => {
+    const btn = document.createElement("button");
+    btn.className = "opcion" + (respuestas[idx] === i ? " sel" : "");
+    btn.disabled = quizTerminado;
+    btn.innerHTML = `<span class="letra-opcion">${LETRAS[i]}</span><span>${op}</span>`;
+    btn.onclick = () => seleccionarOpcion(i);
+    cont.appendChild(btn);
+  });
+
+  // Barra de progreso
+  const resp = respuestas.filter(r => r !== null).length;
+  document.getElementById("progreso-barra").style.width = `${(resp / PREGUNTAS.length) * 100}%`;
+
+  document.getElementById("btn-anterior").disabled = idx === 0;
+  document.getElementById("btn-siguiente").style.display = idx === PREGUNTAS.length - 1 ? "none" : "";
+
+  actualizarIndicadores();
+}
+
+function seleccionarOpcion(i) {
+  if (quizTerminado) return;
+  respuestas[preguntaActual] = i;
+  mostrarPregunta(preguntaActual);
+}
+
+// ──────────────────────────────────────────────
+// NAVEGACIÓN
+// ──────────────────────────────────────────────
+document.getElementById("btn-anterior").onclick = () => {
+  if (preguntaActual > 0) mostrarPregunta(preguntaActual - 1);
+};
+
+document.getElementById("btn-siguiente").onclick = () => {
+  if (preguntaActual < PREGUNTAS.length - 1) mostrarPregunta(preguntaActual + 1);
+};
+
+document.getElementById("btn-entregar").onclick = () => {
+  const sinResponder = respuestas.filter(r => r === null).length;
+  const respondidas = PREGUNTAS.length - sinResponder;
+
+  document.getElementById("modal-resumen").innerHTML =
+    `Respondiste <strong>${respondidas} de ${PREGUNTAS.length}</strong> preguntas.` +
+    (sinResponder > 0 ? `<br>Tenés <strong>${sinResponder} pregunta${sinResponder > 1 ? "s" : ""} sin responder</strong>. Podés volver y completarlas.` : "<br>¡Completaste todas las preguntas!");
+
+  document.getElementById("modal-overlay").classList.add("visible");
+};
+
+function cerrarModal() {
+  document.getElementById("modal-overlay").classList.remove("visible");
+}
+
+function confirmarEntrega() {
+  cerrarModal();
+  clearInterval(timerInterval);
+  terminarQuiz(false);
+}
+
+// ──────────────────────────────────────────────
+// TERMINAR QUIZ
+// ──────────────────────────────────────────────
+function terminarQuiz(porTiempo) {
+  quizTerminado = true;
+
+  let correctas = 0;
+  respuestas.forEach((r, i) => { if (r === PREGUNTAS[i].correcta) correctas++; });
+  const nota = correctas;
+  const aprobado = nota > 6;
+
+  // Guardar en localStorage del profesor
+  guardarResultadoProfesor(alumnoNombre, alumnoApellido, nota, aprobado);
+
+  // Mostrar resultado
+  document.getElementById("pantalla-quiz").style.display = "none";
+  document.getElementById("pantalla-resultado").style.display = "block";
+
+  document.getElementById("res-emoji").textContent = aprobado ? "🎉" : "😕";
+  document.getElementById("res-nombre").textContent = `${alumnoNombre} ${alumnoApellido}`;
+  document.getElementById("res-nota").textContent = nota;
+
+  const estado = document.getElementById("res-estado");
+  estado.textContent = aprobado ? "✅ APROBADO" : "❌ DESAPROBADO";
+  estado.className = "resultado-estado " + (aprobado ? "estado-aprobado" : "estado-reprobado");
+
+  // Lista de revisión
+  const lista = document.getElementById("lista-revision");
+  lista.innerHTML = "";
+  PREGUNTAS.forEach((p, i) => {
+    const esCorrecta = respuestas[i] === p.correcta;
+    const div = document.createElement("div");
+    div.className = "item-revision " + (esCorrecta ? "ok" : "mal");
+
+    const respDada = respuestas[i] !== null
+      ? `${LETRAS[respuestas[i]]}) ${p.opciones[respuestas[i]]}`
+      : "Sin responder";
+
+    div.innerHTML = `
+      <div class="preg-num">${esCorrecta ? '<span class="icono-check">✅</span>' : '<span class="icono-x">❌</span>'} P${i+1}: ${p.texto}</div>
+      ${!esCorrecta ? `<div class="resp-dada">Tu respuesta: ${respDada}</div>` : ""}
+      <div class="resp-correcta">Correcta: ${LETRAS[p.correcta]}) ${p.opciones[p.correcta]}</div>
+    `;
+    lista.appendChild(div);
+  });
+
+  if (porTiempo) {
+    const aviso = document.createElement("p");
+    aviso.style.cssText = "color:#E65100;font-weight:800;text-align:center;padding:10px;";
+    aviso.textContent = "⏰ Se acabó el tiempo. La evaluación fue entregada automáticamente.";
+    lista.prepend(aviso);
+  }
+}
+
+// ──────────────────────────────────────────────
+// PANEL PROFESOR
+// ──────────────────────────────────────────────
+function guardarResultadoProfesor(nombre, apellido, nota, aprobado) {
+  const lista = JSON.parse(localStorage.getItem("chavo_resultados") || "[]");
+  const fecha = new Date().toLocaleString("es-AR", { dateStyle: "short", timeStyle: "short" });
+  lista.push({ nombre, apellido, nota, aprobado, fecha });
+  localStorage.setItem("chavo_resultados", JSON.stringify(lista));
+}
+
+function verPanelProfesor() {
+  const pinIngresado = prompt("PIN del profesor:");
+  if (pinIngresado !== PIN_CORRECTO) {
+    alert("PIN incorrecto.");
+    return;
+  }
+  document.getElementById("pantalla-portada").style.display = "none";
+  document.getElementById("pantalla-profesor").style.display = "block";
+  renderTabla();
+}
+
+function renderTabla() {
+  const lista = JSON.parse(localStorage.getItem("chavo_resultados") || "[]");
+  const wrap = document.getElementById("tabla-wrap");
+
+  if (lista.length === 0) {
+    wrap.innerHTML = "<p>Todavía no hay resultados registrados.</p>";
+    return;
+  }
+
+  let html = `<table class="tabla-alumnos">
+    <thead><tr>
+      <th>#</th><th>Apellido</th><th>Nombre</th><th>Nota</th><th>Estado</th><th>Fecha</th>
+    </tr></thead><tbody>`;
+
+  lista.forEach((a, i) => {
+    html += `<tr>
+      <td>${i + 1}</td>
+      <td>${a.apellido}</td>
+      <td>${a.nombre}</td>
+      <td><strong>${a.nota}/10</strong></td>
+      <td><span class="${a.aprobado ? 'chip-aprobado' : 'chip-reprobado'}">${a.aprobado ? 'Aprobado' : 'Desaprobado'}</span></td>
+      <td>${a.fecha}</td>
+    </tr>`;
+  });
+
+  html += "</tbody></table>";
+  wrap.innerHTML = html;
+}
+
+function limpiarResultados() {
+  if (confirm("¿Seguro que querés borrar todos los resultados?")) {
+    localStorage.removeItem("chavo_resultados");
+    renderTabla();
+  }
+}
+
+function volverPortada() {
+  document.getElementById("pantalla-profesor").style.display = "none";
+  document.getElementById("pantalla-portada").style.display = "flex";
+}
+</script>
+</body>
+</html>
